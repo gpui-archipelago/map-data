@@ -1,6 +1,6 @@
 {
   "schema": "gocar.forkmap.typemembers.v2",
-  "dataset_synced_at": "2026-11-30T10:16:37+00:00",
+  "dataset_synced_at": "2026-12-07T10:08:16+00:00",
   "dataset_schema": "gocar.contract.v0",
   "vectors": {
     "enum:AbsoluteLength": {
@@ -5845,6 +5845,17 @@
     "struct:Anchored": {
       "5ac67dc21581f2e8a832f56bbc992cde9c583d7643b18f96b48db004164fd6f9": []
     },
+    "struct:AnchoredPlacement": {
+      "f1ab8428f2c9a94f08bfe0c1f51bc5bed24258155764965c296b406a0c3a7e59": [
+        "anchor : Anchor",
+        "bounds : Bounds < Pixels >",
+        "offset : Point < Pixels >",
+        "shift : Point < Pixels >",
+        "slide : bool",
+        "target : Bounds < Pixels >",
+        "target_anchor : Anchor"
+      ]
+    },
     "struct:AnchoredState": {
       "bd2f1a8a6477e3f9bce704c055f52b73f73237c700a6a5f9c99998500ad4e774": []
     },
@@ -7440,6 +7451,13 @@
         "is_software_emulated : bool"
       ]
     },
+    "struct:GpuStats": {
+      "3eb4686f0a986db931e77d59f5743ebd2448d2d486f92fb3390707340c441b56": [
+        "fragment_shader_invocations : Vec < u64 >",
+        "frame_times : Vec < std :: time :: Duration >",
+        "vertex_shader_invocations : Vec < u64 >"
+      ]
+    },
     "struct:GpuiBorrow": {
       "361dd9c64c28f25753e39377f26a864d3a7d077aced021b3b019eaaf6b38cbf4": []
     },
@@ -8981,6 +8999,9 @@
         "width : Pixels"
       ]
     },
+    "struct:PopupFrame": {
+      "d9bee5712f566a23aec74eacd7ca2c1a68a4a4adc5bae8e242ac005fe60a6dbc": []
+    },
     "struct:PopupOptions": {
       "897e77605725ae880b82b40e6786ebaa255d00c23b06abcf542c5ace4812fe09": [
         "anchor : PopupAnchor",
@@ -9698,6 +9719,9 @@
         "position : Point < Pixels >"
       ]
     },
+    "struct:ShapedGlyphs": {
+      "46ba599f798d31a69db2e669d1565ddf3e4ab650cec1b6f82129f9b894fdccf7": []
+    },
     "struct:ShapedLine": {
       "17d952d37c28085e0466cc344f08bd483fd3eee6cc7327a999509632aba46cc9": [
         "text : SharedString"
@@ -9710,6 +9734,10 @@
       "36f49019a040099ae0b3be6402d3cd3fb544b840b5061742fa3fec07a23987e9": [
         "font_id : FontId",
         "glyphs : Vec < ShapedGlyph >"
+      ],
+      "85e1c339cd5c16ac11e1e4bad04eae9b784e854dd1fb9e39b258cb79b6c598d4": [
+        "font_id : FontId",
+        "glyphs : ShapedGlyphs"
       ]
     },
     "struct:ShapedText": {
@@ -15484,6 +15512,11 @@
       "5e84bedb6e464a957f424785ae0bea325666092b109667e9b892ef0f72d5cba6": [
         "fn insert(& mut self, AtlasTextureKind, Size < DevicePixels >, & [u8])-> Result < AtlasTile >",
         "fn remove(& mut self, AtlasTile)"
+      ],
+      "a8be52b00c7dcf6bae114e72cd5255a3945022d061248a7f4d561de26c459c1b": [
+        "fn insert(& mut self, AtlasTextureKind, bool, Size < DevicePixels >, & [u8])-> Result < AtlasTile >",
+        "fn remove(& mut self, AtlasTile)",
+        "fn texture_bytes(& self, AtlasTextureId)-> usize"
       ]
     },
     "trait:BorrowAppContext": {
@@ -18460,6 +18493,13 @@
         "fn get_or_insert_with<'a>(& self, & AtlasKey, & mut dyn FnMut () -> Result < Option < (Size < DevicePixels > , Cow < 'a , [u8] >) > >)-> Result < Option < AtlasTile > >",
         "fn remove(& self, & AtlasKey)"
       ],
+      "2d432eaabd5b57a907d5d5d62d35e7ade9320b5d2be9138f8b82a30c59a724f1": [
+        "[cfg (any (test , feature = \"test-support\" , feature = \"bench-support\"))] fn contains(& self, & AtlasKey)-> bool",
+        "fn get_or_insert_with<'a>(& self, AtlasKey, & mut dyn FnMut () -> Result < Option < (Size < DevicePixels > , Cow < 'a , [u8] >) > >)-> Result < Option < AtlasTile > >",
+        "fn remove(& self, & AtlasKey)",
+        "fn remove_where(& self, & mut dyn FnMut (& AtlasKey) -> bool)",
+        "fn texture_bytes(& self, AtlasTextureId)-> usize"
+      ],
       "74883d7f00b637f3d576cfc0dccab1b46c30e888ca3e5582aa559a0200bfe40f": [
         "fn get_or_insert_with<'a>(& self, & AtlasKey, & mut dyn FnMut () -> Result < Option < (Size < DevicePixels > , Cow < 'a , [u8] >) > >)-> Result < Option < AtlasTile > >",
         "fn remove(& self, & AtlasKey)"
@@ -18681,6 +18721,12 @@
         "fn render_scene_to_image(& mut self, & Scene, Size < DevicePixels >)-> Result < RgbaImage >",
         "fn sprite_atlas(& self)-> Arc < dyn PlatformAtlas >"
       ],
+      "93845d27a2b1f965fdc264926ebb76cd05df3ccad86491d1a4a13c1cde9d3789": [
+        "[cfg (feature = \"bench-support\")] fn take_gpu_stats(& mut self)-> Result < GpuStats >",
+        "fn render_scene(& mut self, & Scene, Size < DevicePixels >)-> Result < () >",
+        "fn render_scene_to_image(& mut self, & Scene, Size < DevicePixels >)-> Result < RgbaImage >",
+        "fn sprite_atlas(& self)-> Arc < dyn PlatformAtlas >"
+      ],
       "adb155ad3731b662a060d2a5628f684315cb3f7472147369ce409555848e0baa": [
         "fn render_scene(& mut self, & Scene, Size < DevicePixels >)-> Result < () >",
         "fn render_scene_to_image(& mut self, & Scene, Size < DevicePixels >)-> Result < RgbaImage >",
@@ -18731,6 +18777,10 @@
       ]
     },
     "trait:PlatformKeyboardMapper": {
+      "5531c03a1cdc057e16a56ea028f65e1d6942e9223dc8164e480a7ce1eb5e3af8": [
+        "fn get_key_equivalents(& self)-> Option < & FxHashMap < char , char > >",
+        "fn map_key_equivalent(& self, Keystroke, bool)-> KeybindingKeystroke"
+      ],
       "d9ae75a053f928f5844b739ea421b268df54125809f5a1bf00659f165a774c59": [
         "fn get_key_equivalents(& self)-> Option < & HashMap < char , char > >",
         "fn map_key_equivalent(& self, Keystroke, bool)-> KeybindingKeystroke"
@@ -18741,6 +18791,15 @@
         "fn platform_handle(& self)-> Box < dyn Any >",
         "fn set_bounds(& self, Bounds < DevicePixels >)-> Result < () >",
         "fn set_visible(& self, bool)-> Result < () >"
+      ]
+    },
+    "trait:PlatformPopupHost": {
+      "2a83c06ac9bc4e2965036006b9b39614e550fc1cbaffa3b044654686cad4b684": [
+        "fn hide_popup(& self, u64)",
+        "fn places_popups(& self)-> bool",
+        "fn popup_room(& self, Point < Pixels >)-> Option < Bounds < Pixels > >",
+        "fn present_popup(& self, & PopupFrame, & Scene)",
+        "fn take_popup_placement(& self, u64)-> Option < (Bounds < Pixels > , Bounds < Pixels >) >"
       ]
     },
     "trait:PlatformRenderer": {
@@ -18887,6 +18946,123 @@
       ]
     },
     "trait:PlatformWindow": {
+      "0c60ff7f36fe6ee96c7a8cc2c8be502069ad07f34334e113e18ed5f85c24034f": [
+        "[cfg (all (target_os = \"linux\" , feature = \"wayland\"))] fn set_exclusive_edge(& self, layer_shell :: Anchor)",
+        "[cfg (any (test , feature = \"test-support\" , feature = \"bench-support\"))] fn as_test(& mut self)-> Option < & mut TestWindow >",
+        "[cfg (any (test , feature = \"test-support\"))] fn render_to_image(& self, & Scene)-> Result < RgbaImage >",
+        "[cfg (target_os = \"macos\")] fn set_native_titlebar_visibility(& self, bool)",
+        "[cfg (target_os = \"macos\")] fn set_traffic_light_position(& self, Point < Pixels >)",
+        "[cfg (target_os = \"windows\")] fn get_raw_handle(& self)-> windows :: Win32 :: Foundation :: HWND",
+        "fn a11y_init(& self, A11yCallbacks)",
+        "fn a11y_tree_update(& self, accesskit :: TreeUpdate)",
+        "fn a11y_update_window_bounds(& self)",
+        "fn activate(& self)",
+        "fn appearance(& self)-> WindowAppearance",
+        "fn attach_native_view(& self, crate :: NativeViewId, std :: ptr :: NonNull < std :: ffi :: c_void >)-> Option < Box < dyn std :: any :: Any > >",
+        "fn background_appearance(& self)-> WindowBackgroundAppearance",
+        "fn bounds(& self)-> Bounds < Pixels >",
+        "fn can_preview_files(& self)-> bool",
+        "fn can_start_external_drag(& self)-> bool",
+        "fn capslock(& self)-> Capslock",
+        "fn content_size(& self)-> Size < Pixels >",
+        "fn create_native_surface(& self)-> Result < Rc < dyn crate :: fast :: composition :: PlatformSurfaceAttachment > >",
+        "fn debug_state(& self)-> serde_json :: Value",
+        "fn display(& self)-> Option < Rc < dyn PlatformDisplay > >",
+        "fn draw(& self, & Scene)",
+        "fn draw_composed(& self, crate :: fast :: composition :: ComposedScene < '_ >)",
+        "fn enable_window_composition(& self)-> Result < () >",
+        "fn frame_waker(& self)-> Option < Rc < dyn Fn () > >",
+        "fn get_title(& self)-> String",
+        "fn gpu_specs(& self)-> Option < GpuSpecs >",
+        "fn hide_soft_keyboard(& self)",
+        "fn inner_window_bounds(& self)-> WindowBounds",
+        "fn insets(& self)-> WindowInsets",
+        "fn is_active(& self)-> bool",
+        "fn is_fullscreen(& self)-> bool",
+        "fn is_hovered(& self)-> bool",
+        "fn is_maximized(& self)-> bool",
+        "fn is_simple_fullscreen(& self)-> bool",
+        "fn is_subpixel_rendering_supported(& self)-> bool",
+        "fn map_window(& mut self)-> anyhow :: Result < () >",
+        "fn merge_all_windows(& self)",
+        "fn minimize(& self)",
+        "fn modifiers(& self)-> Modifiers",
+        "fn mouse_position(& self)-> Point < Pixels >",
+        "fn move_tab_to_new_window(& self)",
+        "fn native_window_state(& self)-> Option < Vec < u8 > >",
+        "fn on_active_status_change(& self, Box < dyn FnMut (bool) >)",
+        "fn on_appearance_changed(& self, Box < dyn FnMut () >)",
+        "fn on_button_layout_changed(& self, Box < dyn FnMut () >)",
+        "fn on_close(& self, Box < dyn FnOnce () >)",
+        "fn on_display_changed(& self, Box < dyn FnMut () >)",
+        "fn on_hit_test_native_view(& self, Box < dyn FnMut (Point < Pixels >) -> Option < crate :: NativeViewId > >)",
+        "fn on_hit_test_window_control(& self, Box < dyn FnMut () -> Option < WindowControlArea > >)",
+        "fn on_hover_status_change(& self, Box < dyn FnMut (bool) >)",
+        "fn on_input(& self, Box < dyn FnMut (PlatformInput) -> DispatchEventResult >)",
+        "fn on_insets_changed(& self, Box < dyn FnMut (WindowInsets) >)",
+        "fn on_key_down_before_native_view(& self, Box < dyn FnMut (crate :: KeyDownEvent) -> bool >)",
+        "fn on_merge_all_windows(& self, Box < dyn FnMut () >)",
+        "fn on_move_tab_to_new_window(& self, Box < dyn FnMut () >)",
+        "fn on_moved(& self, Box < dyn FnMut () >)",
+        "fn on_native_view_focused(& self, Box < dyn FnMut (crate :: NativeViewId) >)",
+        "fn on_request_frame(& self, Box < dyn FnMut (RequestFrameOptions) >)",
+        "fn on_resize(& self, Box < dyn FnMut (Size < Pixels > , f32) >)",
+        "fn on_select_next_tab(& self, Box < dyn FnMut () >)",
+        "fn on_select_previous_tab(& self, Box < dyn FnMut () >)",
+        "fn on_should_close(& self, Box < dyn FnMut () -> bool >)",
+        "fn on_toggle_tab_bar(& self, Box < dyn FnMut () >)",
+        "fn on_visibility_change(& self, Box < dyn FnMut (WindowVisibility) >)",
+        "fn on_visual_viewport_changed(& self, Box < dyn FnMut () >)",
+        "fn play_system_bell(& self)",
+        "fn popup_host(& self)-> Option < & dyn crate :: fast :: beyond_window :: PlatformPopupHost >",
+        "fn prepare_frame(& self)-> bool",
+        "fn preview_file(& self, & Path, Vec < KeybindingKeystroke >)",
+        "fn prompt(& self, PromptLevel, & str, Option < & str >, & [PromptButton])-> Option < oneshot :: Receiver < usize > >",
+        "fn request_attention(& self)",
+        "fn request_decorations(& self, WindowDecorations)",
+        "fn resize(& mut self, Size < Pixels >)",
+        "fn restore_native_window_state(& self, & [u8])",
+        "fn scale_factor(& self)-> f32",
+        "fn schedule_frame(& self)",
+        "fn set_app_id(& mut self, & str)",
+        "fn set_back_enabled(& self, bool)",
+        "fn set_back_handler(& self, Box < dyn FnMut () >)",
+        "fn set_background_appearance(& self, WindowBackgroundAppearance)",
+        "fn set_client_corner_radii(& self, Corners < Pixels >)",
+        "fn set_client_inset(& self, Pixels)",
+        "fn set_composition_order(& self, & [crate :: fast :: composition :: PlatformCompositionSurface])-> Result < () >",
+        "fn set_document_path(& self, Option < & std :: path :: Path >)",
+        "fn set_edited(& mut self, bool)",
+        "fn set_exclusive_zone(& self, Pixels)",
+        "fn set_focused_native_view(& self, Option < crate :: NativeViewId >)",
+        "fn set_input_handler(& mut self, PlatformInputHandler)",
+        "fn set_input_region(& self, Option < & [Bounds < Pixels >] >)",
+        "fn set_tabbing_identifier(& self, Option < String >)",
+        "fn set_text_input_configuration(& mut self, TextInputConfiguration)",
+        "fn set_title(& mut self, & str)",
+        "fn show_character_palette(& self)",
+        "fn show_soft_keyboard(& self)",
+        "fn show_window_menu(& self, Point < Pixels >)",
+        "fn sprite_atlas(& self)-> Arc < dyn PlatformAtlas >",
+        "fn start_external_drag(& self, & ExternalDragPayload)-> bool",
+        "fn start_window_move(& self)",
+        "fn start_window_resize(& self, ResizeEdge)",
+        "fn tab_bar_visible(& self)-> bool",
+        "fn tabbed_windows(& self)-> Option < Vec < SystemWindowTab > >",
+        "fn take_input_handler(& mut self)-> Option < PlatformInputHandler >",
+        "fn text_input_state_changed(& self, TextInputStateChange)",
+        "fn titlebar_double_click(& self, bool, bool)",
+        "fn toggle_fullscreen(& self)",
+        "fn toggle_simple_fullscreen(& self)",
+        "fn toggle_window_tab_overview(& self)",
+        "fn update_ime_position(& self, Bounds < Pixels >)",
+        "fn visibility(& self)-> WindowVisibility",
+        "fn visual_viewport_bounds(& self)-> Bounds < Pixels >",
+        "fn window_bounds(& self)-> WindowBounds",
+        "fn window_controls(& self)-> WindowControls",
+        "fn window_decorations(& self)-> Decorations",
+        "fn zoom(& self)"
+      ],
       "0f36d05e0bbde4bcdb2e328f3da444f37c882037f479c1c30e59e391a86e2ad4": [
         "[cfg (all (target_os = \"linux\" , feature = \"wayland\"))] fn set_exclusive_edge(& self, layer_shell :: Anchor)",
         "[cfg (any (test , feature = \"test-support\" , feature = \"bench-support\"))] fn as_test(& mut self)-> Option < & mut TestWindow >",
@@ -20943,6 +21119,118 @@
         "fn toggle_fullscreen(& self)",
         "fn toggle_window_tab_overview(& self)",
         "fn update_ime_position(& self, Bounds < Pixels >)",
+        "fn window_bounds(& self)-> WindowBounds",
+        "fn window_controls(& self)-> WindowControls",
+        "fn window_decorations(& self)-> Decorations",
+        "fn zoom(& self)"
+      ],
+      "b193c66f98d3977c22acd992e5e4e17aba0b65ac4d30845f27a5848d9ca7ff77": [
+        "[cfg (all (target_os = \"linux\" , feature = \"wayland\"))] fn set_exclusive_edge(& self, layer_shell :: Anchor)",
+        "[cfg (any (test , feature = \"test-support\" , feature = \"bench-support\"))] fn as_test(& mut self)-> Option < & mut TestWindow >",
+        "[cfg (any (test , feature = \"test-support\"))] fn render_to_image(& self, & Scene)-> Result < RgbaImage >",
+        "[cfg (target_os = \"macos\")] fn set_native_titlebar_visibility(& self, bool)",
+        "[cfg (target_os = \"macos\")] fn set_traffic_light_position(& self, Point < Pixels >)",
+        "[cfg (target_os = \"windows\")] fn get_raw_handle(& self)-> windows :: Win32 :: Foundation :: HWND",
+        "fn a11y_init(& self, A11yCallbacks)",
+        "fn a11y_tree_update(& self, accesskit :: TreeUpdate)",
+        "fn a11y_update_window_bounds(& self)",
+        "fn activate(& self)",
+        "fn appearance(& self)-> WindowAppearance",
+        "fn attach_native_view(& self, crate :: NativeViewId, std :: ptr :: NonNull < std :: ffi :: c_void >)-> Option < Box < dyn std :: any :: Any > >",
+        "fn background_appearance(& self)-> WindowBackgroundAppearance",
+        "fn bounds(& self)-> Bounds < Pixels >",
+        "fn can_preview_files(& self)-> bool",
+        "fn can_start_external_drag(& self)-> bool",
+        "fn capslock(& self)-> Capslock",
+        "fn content_size(& self)-> Size < Pixels >",
+        "fn debug_state(& self)-> serde_json :: Value",
+        "fn display(& self)-> Option < Rc < dyn PlatformDisplay > >",
+        "fn draw(& self, & Scene)",
+        "fn frame_waker(& self)-> Option < Rc < dyn Fn () > >",
+        "fn get_title(& self)-> String",
+        "fn gpu_specs(& self)-> Option < GpuSpecs >",
+        "fn hide_soft_keyboard(& self)",
+        "fn inner_window_bounds(& self)-> WindowBounds",
+        "fn insets(& self)-> WindowInsets",
+        "fn is_active(& self)-> bool",
+        "fn is_fullscreen(& self)-> bool",
+        "fn is_hovered(& self)-> bool",
+        "fn is_maximized(& self)-> bool",
+        "fn is_simple_fullscreen(& self)-> bool",
+        "fn is_subpixel_rendering_supported(& self)-> bool",
+        "fn map_window(& mut self)-> anyhow :: Result < () >",
+        "fn merge_all_windows(& self)",
+        "fn minimize(& self)",
+        "fn modifiers(& self)-> Modifiers",
+        "fn mouse_position(& self)-> Point < Pixels >",
+        "fn move_tab_to_new_window(& self)",
+        "fn native_window_state(& self)-> Option < Vec < u8 > >",
+        "fn on_active_status_change(& self, Box < dyn FnMut (bool) >)",
+        "fn on_appearance_changed(& self, Box < dyn FnMut () >)",
+        "fn on_button_layout_changed(& self, Box < dyn FnMut () >)",
+        "fn on_close(& self, Box < dyn FnOnce () >)",
+        "fn on_display_changed(& self, Box < dyn FnMut () >)",
+        "fn on_hit_test_native_view(& self, Box < dyn FnMut (Point < Pixels >) -> Option < crate :: NativeViewId > >)",
+        "fn on_hit_test_window_control(& self, Box < dyn FnMut () -> Option < WindowControlArea > >)",
+        "fn on_hover_status_change(& self, Box < dyn FnMut (bool) >)",
+        "fn on_input(& self, Box < dyn FnMut (PlatformInput) -> DispatchEventResult >)",
+        "fn on_insets_changed(& self, Box < dyn FnMut (WindowInsets) >)",
+        "fn on_key_down_before_native_view(& self, Box < dyn FnMut (crate :: KeyDownEvent) -> bool >)",
+        "fn on_merge_all_windows(& self, Box < dyn FnMut () >)",
+        "fn on_move_tab_to_new_window(& self, Box < dyn FnMut () >)",
+        "fn on_moved(& self, Box < dyn FnMut () >)",
+        "fn on_native_view_focused(& self, Box < dyn FnMut (crate :: NativeViewId) >)",
+        "fn on_request_frame(& self, Box < dyn FnMut (RequestFrameOptions) >)",
+        "fn on_resize(& self, Box < dyn FnMut (Size < Pixels > , f32) >)",
+        "fn on_select_next_tab(& self, Box < dyn FnMut () >)",
+        "fn on_select_previous_tab(& self, Box < dyn FnMut () >)",
+        "fn on_should_close(& self, Box < dyn FnMut () -> bool >)",
+        "fn on_toggle_tab_bar(& self, Box < dyn FnMut () >)",
+        "fn on_visibility_change(& self, Box < dyn FnMut (WindowVisibility) >)",
+        "fn on_visual_viewport_changed(& self, Box < dyn FnMut () >)",
+        "fn play_system_bell(& self)",
+        "fn prepare_frame(& self)-> bool",
+        "fn preview_file(& self, & Path, Vec < KeybindingKeystroke >)",
+        "fn prompt(& self, PromptLevel, & str, Option < & str >, & [PromptButton])-> Option < oneshot :: Receiver < usize > >",
+        "fn request_attention(& self)",
+        "fn request_decorations(& self, WindowDecorations)",
+        "fn resize(& mut self, Size < Pixels >)",
+        "fn restore_native_window_state(& self, & [u8])",
+        "fn scale_factor(& self)-> f32",
+        "fn schedule_frame(& self)",
+        "fn set_app_id(& mut self, & str)",
+        "fn set_back_enabled(& self, bool)",
+        "fn set_back_handler(& self, Box < dyn FnMut () >)",
+        "fn set_background_appearance(& self, WindowBackgroundAppearance)",
+        "fn set_client_corner_radii(& self, Corners < Pixels >)",
+        "fn set_client_inset(& self, Pixels)",
+        "fn set_document_path(& self, Option < & std :: path :: Path >)",
+        "fn set_edited(& mut self, bool)",
+        "fn set_exclusive_zone(& self, Pixels)",
+        "fn set_focused_native_view(& self, Option < crate :: NativeViewId >)",
+        "fn set_input_handler(& mut self, PlatformInputHandler)",
+        "fn set_input_region(& self, Option < & [Bounds < Pixels >] >)",
+        "fn set_tabbing_identifier(& self, Option < String >)",
+        "fn set_text_input_configuration(& mut self, TextInputConfiguration)",
+        "fn set_title(& mut self, & str)",
+        "fn show_character_palette(& self)",
+        "fn show_soft_keyboard(& self)",
+        "fn show_window_menu(& self, Point < Pixels >)",
+        "fn sprite_atlas(& self)-> Arc < dyn PlatformAtlas >",
+        "fn start_external_drag(& self, & ExternalDragPayload)-> bool",
+        "fn start_window_move(& self)",
+        "fn start_window_resize(& self, ResizeEdge)",
+        "fn tab_bar_visible(& self)-> bool",
+        "fn tabbed_windows(& self)-> Option < Vec < SystemWindowTab > >",
+        "fn take_input_handler(& mut self)-> Option < PlatformInputHandler >",
+        "fn text_input_state_changed(& self, TextInputStateChange)",
+        "fn titlebar_double_click(& self, bool, bool)",
+        "fn toggle_fullscreen(& self)",
+        "fn toggle_simple_fullscreen(& self)",
+        "fn toggle_window_tab_overview(& self)",
+        "fn update_ime_position(& self, Bounds < Pixels >)",
+        "fn visibility(& self)-> WindowVisibility",
+        "fn visual_viewport_bounds(& self)-> Bounds < Pixels >",
         "fn window_bounds(& self)-> WindowBounds",
         "fn window_controls(& self)-> WindowControls",
         "fn window_decorations(& self)-> Decorations",
