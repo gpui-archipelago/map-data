@@ -1,6 +1,6 @@
 {
   "schema": "gocar.forkmap.manifest.v1",
-  "dataset_synced_at": "2026-12-07T10:08:16+00:00",
+  "dataset_synced_at": "2026-12-09T17:39:16+00:00",
   "dataset_schema": "gocar.contract.v0",
   "contract": "gpui",
   "contract_description": "GPUI, Zed's GPU-accelerated UI framework — contract across its crates.io forks",
@@ -10,10 +10,10 @@
       "id": "gpui",
       "package": "gpui",
       "lib_name": "gpui",
-      "repository": "https://github.com/zed-industries/zed",
+      "repository": "https://github.com/zed-industries/gpui",
       "description": "Zed's GPU-accelerated UI framework",
-      "api_epoch": "epoch-917d714534b0",
-      "latest_stable": "0.2.2",
+      "api_epoch": "epoch-f90984493fc9",
+      "latest_stable": "0.3.0",
       "compile_verified": {
         "vers": "0.2.2",
         "toolchain": "1.95.0",
@@ -81,6 +81,18 @@
           "api_hash": "917d714534b093ff14852eafc45340f2931725e6bc763ac3a9cbb58f398ff916",
           "versem": [
             5,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "vers": "0.3.0",
+          "yanked": false,
+          "prerelease": false,
+          "api_hash": "f90984493fc9885bddde96447f09ae4d8612cb6c79c3bf1ac2f7aeb5192114de",
+          "versem": [
+            7,
             0,
             0,
             0
@@ -2705,7 +2717,7 @@
     "scaffold": [
       {
         "provider": "gpui",
-        "cargo_toml": "# Gocar-managed project (schema gocar-2026.1).\n# Do not hand-edit the version pins below; use `cargo gocar add` / `gocar lock`.\n[package]\nname = \"{{project_name}}\"\nversion = \"0.1.0\"\nedition = \"2024\"\npublish = false\n\n# Standalone workspace root: never captured by a parent workspace.\n[workspace]\n\n[package.metadata.gocar]\nschema = \"gocar-2026.1\"\ncontract = \"gpui\"\nprovider = \"gpui\"\n# Minimal Satisfying Version: `cargo gocar lock` pins the oldest admissible\n# non-yanked release >= this floor and never floats above it.\nmin-version = \"0.2.2\"\n\n[dependencies]\n# gpui code is written as `use gpui::…` regardless of the provider; the\n# package binding below is the only thing that changes between forks.\ngpui = { package = \"gpui\", version = \"=0.2.2\" }\n# gpui predates the Feb-2026 platform extraction and ships its own\n# platform layer — the fork alone is the whole engine.\n",
+        "cargo_toml": "# Gocar-managed project (schema gocar-2026.1).\n# Do not hand-edit the version pins below; use `cargo gocar add` / `gocar lock`.\n[package]\nname = \"{{project_name}}\"\nversion = \"0.1.0\"\nedition = \"2024\"\npublish = false\n\n# Standalone workspace root: never captured by a parent workspace.\n[workspace]\n\n[package.metadata.gocar]\nschema = \"gocar-2026.1\"\ncontract = \"gpui\"\nprovider = \"gpui\"\n# Minimal Satisfying Version: `cargo gocar lock` pins the oldest admissible\n# non-yanked release >= this floor and never floats above it.\nmin-version = \"0.3.0\"\n\n[dependencies]\n# gpui code is written as `use gpui::…` regardless of the provider; the\n# package binding below is the only thing that changes between forks.\ngpui = { package = \"gpui\", version = \"=0.3.0\" }\n# gpui predates the Feb-2026 platform extraction and ships its own\n# platform layer — the fork alone is the whole engine.\n",
         "main_rs": "//! Minimal GPUI hello world, written against the gpui contract.\n//!\n//! The code never names a fork: `gpui` is bound to the provider chosen in\n//! Cargo.toml via a dependency rename. Swap providers with:\n//!\n//!     cargo gocar add gpui-ce\n//!     cargo gocar lock\n//!\n//! then `cargo build --locked`.\n\nuse gpui::*;\n\nstruct HelloWorld;\n\nimpl Render for HelloWorld {\n    fn render(&mut self, _window: &mut Window, _cx: &mut Context<Self>) -> impl IntoElement {\n        div()\n            .flex()\n            .size_full()\n            .bg(rgb(0x101418))\n            .justify_center()\n            .items_center()\n            .child(\n                div()\n                    .text_xl()\n                    .text_color(rgb(0xffffff))\n                    .child(\"Hello from gocar!\"),\n            )\n    }\n}\n\nfn main() {\n    Application::new().run(|cx: &mut App| {\n        cx.open_window(WindowOptions::default(), |_, cx| cx.new(|_cx| HelloWorld))\n            .unwrap();\n    });\n}\n"
       },
       {
@@ -2775,6 +2787,10 @@
           {
             "vers": "0.2.2",
             "cargo_toml": "# Gocar-managed project (schema gocar-2026.1).\n# Do not hand-edit the version pins below; use `cargo gocar add` / `gocar lock`.\n[package]\nname = \"{{project_name}}\"\nversion = \"0.1.0\"\nedition = \"2024\"\npublish = false\n\n# Standalone workspace root: never captured by a parent workspace.\n[workspace]\n\n[package.metadata.gocar]\nschema = \"gocar-2026.1\"\ncontract = \"gpui\"\nprovider = \"gpui\"\n# Minimal Satisfying Version: `cargo gocar lock` pins the oldest admissible\n# non-yanked release >= this floor and never floats above it.\nmin-version = \"0.2.2\"\n\n[dependencies]\n# gpui code is written as `use gpui::…` regardless of the provider; the\n# package binding below is the only thing that changes between forks.\ngpui = { package = \"gpui\", version = \"=0.2.2\" }\n# gpui predates the Feb-2026 platform extraction and ships its own\n# platform layer — the fork alone is the whole engine.\n"
+          },
+          {
+            "vers": "0.3.0",
+            "cargo_toml": "# Gocar-managed project (schema gocar-2026.1).\n# Do not hand-edit the version pins below; use `cargo gocar add` / `gocar lock`.\n[package]\nname = \"{{project_name}}\"\nversion = \"0.1.0\"\nedition = \"2024\"\npublish = false\n\n# Standalone workspace root: never captured by a parent workspace.\n[workspace]\n\n[package.metadata.gocar]\nschema = \"gocar-2026.1\"\ncontract = \"gpui\"\nprovider = \"gpui\"\n# Minimal Satisfying Version: `cargo gocar lock` pins the oldest admissible\n# non-yanked release >= this floor and never floats above it.\nmin-version = \"0.3.0\"\n\n[dependencies]\n# gpui code is written as `use gpui::…` regardless of the provider; the\n# package binding below is the only thing that changes between forks.\ngpui = { package = \"gpui\", version = \"=0.3.0\" }\n# gpui predates the Feb-2026 platform extraction and ships its own\n# platform layer — the fork alone is the whole engine.\n"
           }
         ]
       },
@@ -3415,9 +3431,9 @@
   ],
   "counts": {
     "providers": 8,
-    "versions": 144,
-    "items": 341432,
-    "keys": 14415,
+    "versions": 145,
+    "items": 343799,
+    "keys": 14429,
     "facades": 20
   }
 }

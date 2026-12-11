@@ -1,6 +1,6 @@
 {
   "schema": "gocar.forkmap.typemembers.v2",
-  "dataset_synced_at": "2026-12-07T10:08:16+00:00",
+  "dataset_synced_at": "2026-12-09T17:39:16+00:00",
   "dataset_schema": "gocar.contract.v0",
   "vectors": {
     "enum:AbsoluteLength": {
@@ -6184,6 +6184,9 @@
     "struct:AsyncWindowContext": {
       "0d9baf218a21a63f6acd5b518724809644c6028c65c8fdf356d14145a9b02017": []
     },
+    "struct:AtlasInvalidationFlag": {
+      "b25951a4ae6b0f5309de6499893416356a88965af69fb235857640a408645a01": []
+    },
     "struct:AtlasState": {
       "cedde2142817d00d4ff489bd31ed41832952e353b1ea84a61dbdaaf1ca46d5a1": [
         "backend : Backend"
@@ -7521,7 +7524,8 @@
       ]
     },
     "struct:HeadlessAtlas": {
-      "25e00278338f7dfa74a3321f65d17596042c9fed0f6fa087058f95bcee9b9ae9": []
+      "25e00278338f7dfa74a3321f65d17596042c9fed0f6fa087058f95bcee9b9ae9": [],
+      "dc4db7d1a2bef811d62de531d384818508bf28071a234177b829ca2aea223493": []
     },
     "struct:HeadlessAtlasBackend": {
       "f1ff08e3482b502a3dfcf6122249606cd1c675da260515d7503818d8925347a7": []
@@ -18508,6 +18512,14 @@
         "[cfg (any (test , feature = \"test-support\" , feature = \"bench-support\"))] fn contains(& self, & AtlasKey)-> bool",
         "fn get_or_insert_with<'a>(& self, AtlasKey, & mut dyn FnMut () -> Result < Option < (Size < DevicePixels > , Cow < 'a , [u8] >) > >)-> Result < Option < AtlasTile > >",
         "fn remove(& self, & AtlasKey)"
+      ],
+      "a7a8b9ba8017afb285ba731fb13f5fc86c3c2f02b872908e9bef28430648a2d5": [
+        "[cfg (any (test , feature = \"test-support\" , feature = \"bench-support\"))] fn contains(& self, & AtlasKey)-> bool",
+        "fn get_or_insert_with<'a>(& self, AtlasKey, & mut dyn FnMut () -> Result < Option < (Size < DevicePixels > , Cow < 'a , [u8] >) > >)-> Result < Option < AtlasTile > >",
+        "fn remove(& self, & AtlasKey)",
+        "fn remove_where(& self, & mut dyn FnMut (& AtlasKey) -> bool)",
+        "fn take_glyphs_invalidated(& self)-> bool",
+        "fn texture_bytes(& self, AtlasTextureId)-> usize"
       ],
       "e0f08950c33cd40de889a678341a3fc3cabe339461354ce0a1c0eeef97c0456d": [
         "[cfg (any (test , feature = \"test-support\" , feature = \"bench-support\"))] fn contains(& self, & AtlasKey)-> bool",
