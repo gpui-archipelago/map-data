@@ -1,6 +1,6 @@
 {
   "schema": "gocar.forkmap.typemembers.v2",
-  "dataset_synced_at": "2026-12-09T17:39:16+00:00",
+  "dataset_synced_at": "2026-12-14T07:10:21+00:00",
   "dataset_schema": "gocar.contract.v0",
   "vectors": {
     "enum:AbsoluteLength": {
@@ -643,6 +643,12 @@
         "UnsupportedContent"
       ]
     },
+    "enum:ColorBitmapSupport": {
+      "367f8e0dc176feaabc9bbb4fb99ba25e2cfe03a2b92315d52201938f318460ff": [
+        "Drawn",
+        "NotDrawn"
+      ]
+    },
     "enum:ColorModel": {
       "7b528204f9d8e5fcd00f5f2913e5b32135a25cfa452b466eedb6947b6102941d": [
         "Rgb",
@@ -653,6 +659,12 @@
       "f7199d223306683adccabeef46655755982a90ec49a1dc84fa0b1d947c6d2bf1": [
         "Oklab = 1",
         "Srgb = 0"
+      ]
+    },
+    "enum:ColrSupport": {
+      "e7924ce87a8f5cef1ee6fe532c2d0ab59d7594d4235fa000928a89f957429049": [
+        "Layers",
+        "LayersAndPaintGraphs"
       ]
     },
     "enum:CompositionSurfaceKind": {
@@ -1677,6 +1689,11 @@
         "None",
         "OnDemand"
       ],
+      "84a7e696744270ef5a953dbd089705a296883420c92159c1de37de5d1397e371": [
+        "Exclusive",
+        "None",
+        "OnDemand"
+      ],
       "eb10769391831b1beddba9db76b8569f3464c768fea8dc5abc5a5b52ff3eefa4": [
         "Exclusive",
         "None",
@@ -1708,6 +1725,12 @@
     },
     "enum:Layer": {
       "b961161ba119f22328a0fddb03a53c6bfb513318a52b9aef26f81f88bc1f115f": [
+        "Background",
+        "Bottom",
+        "Overlay",
+        "Top"
+      ],
+      "c9e5823710128e7a1b04a94968193dddaafc9acc02a89ef12f449e3a30f8ca28": [
         "Background",
         "Bottom",
         "Overlay",
@@ -2801,6 +2824,11 @@
       ]
     },
     "enum:ScrollDelta": {
+      "4d2f3bb8e02e27011fc5e05ad45e0ca4d49f706efffa3636d6e0ee2d924c01f3": [
+        "Lines (  )",
+        "Pages (  )",
+        "Pixels (  )"
+      ],
       "b2e30c4ec9100407ccd79dd49b91a752401f08ef27dab4afcc2998dcd0cce5c1": [
         "Lines (  )",
         "Pixels (  )"
@@ -3658,6 +3686,14 @@
         "Normal",
         "PopUp",
         "[cfg (all (target_os = \"linux\" , feature = \"wayland\"))] LayerShell (  )"
+      ],
+      "12744ca76ba28b6601e99bb085008ac41789df30251c108266d67689de50dbf7": [
+        "AnchoredPopup (  )",
+        "Dialog",
+        "Floating",
+        "Normal",
+        "PopUp",
+        "[cfg (all (any (target_os = \"linux\" , target_os = \"freebsd\") , feature = \"wayland\"))] LayerShell (  )"
       ],
       "4696667add77ad3f90ec18c0dd4d418d37b582ef4e5f4201beb579ecd850c8ce": [
         "Floating",
@@ -6497,6 +6533,12 @@
         "saturate : f32"
       ]
     },
+    "struct:ColorGlyphSupport": {
+      "774ebba74b53315b31396f4d87e0b662f5926a86e155fe85bfa9d67bd3c51f0a": [
+        "bitmaps : ColorBitmapSupport",
+        "colr : ColrSupport"
+      ]
+    },
     "struct:Component": {
       "508c0f3f9463ebe0bb0c9204186b1573ec7a935b61590916730215e40135966f": []
     },
@@ -7240,6 +7282,9 @@
         "weight : FontWeight"
       ]
     },
+    "struct:FontFaceInfo": {
+      "f34415987dfad552e7fa819b6ca25266022ab582c0425a6c9905601f97571428": []
+    },
     "struct:FontFallbacks": {
       "e0459beb91b07e92593ffe43fe707bc52f192488b1bfe06ae4c1ca15c3b98cfb": [
         "Arc < Vec < String > >"
@@ -7256,7 +7301,11 @@
         "value : u32"
       ]
     },
+    "struct:FontFeatureTag": {
+      "43ab23a0451fb51b0bcca08cb5a8614c5ea1340f97616a5a859cd481f15aeac5": []
+    },
     "struct:FontFeatures": {
+      "aa9047aa131426cb7fc3b9a1fb367d6dddf9edd1e4ce695ac1b1397b66f8a826": [],
       "aff4df37a0068d0b8c208f459eeab03d28118d1306f00ec40be530de8e24235a": [
         "Arc < Vec < (String , u32) > >"
       ]
@@ -7756,6 +7805,9 @@
         "content_size : Size < Pixels >"
       ]
     },
+    "struct:InvalidFontFeatureTag": {
+      "1da524e481ba01e96d945e7e0d95260a691f9f8fa187ac8b39efe2e564b69d88": []
+    },
     "struct:InvalidKeystrokeError": {
       "60f26dff4c4c623679423d155dead28ecce8dc45565f66e9bfabe71de34a30f1": [
         "keystroke : String"
@@ -7924,6 +7976,15 @@
         "namespace : String"
       ],
       "a257d5fa99c14f3f1893cbfe57d58eaf652aa8dab93311425414f6720ac858a7": [
+        "anchor : Anchor",
+        "exclusive_edge : Option < Anchor >",
+        "exclusive_zone : Option < Pixels >",
+        "keyboard_interactivity : KeyboardInteractivity",
+        "layer : Layer",
+        "margin : Option < (Pixels , Pixels , Pixels , Pixels) >",
+        "namespace : String"
+      ],
+      "a922b4de11427316e3eb3c090b2d153c6d8f16391ee6559288b2dbba09ce47a4": [
         "anchor : Anchor",
         "exclusive_edge : Option < Anchor >",
         "exclusive_zone : Option < Pixels >",
@@ -10752,6 +10813,14 @@
         "phase : TouchPhase",
         "position : Point < Pixels >",
         "predicted_position : Option < Point < Pixels > >"
+      ],
+      "b62336ece8701e521f41124d2620947f5b7aa2dd852f1138612b4862a491b334": [
+        "force : Option < f32 >",
+        "id : TouchId",
+        "phase : TouchPhase",
+        "position : Point < Pixels >",
+        "predicted_position : Option < Point < Pixels > >",
+        "timestamp : Option < Instant >"
       ]
     },
     "struct:TouchId": {
@@ -10858,6 +10927,15 @@
         "pad : u32",
         "thickness : ScaledPixels",
         "wavy : u32"
+      ],
+      "42398e4ace6d018beaa7100dcdd1f6a190d4b41e29500182b03a946e08bd291c": [
+        "bounds : Bounds < ScaledPixels >",
+        "color : Hsla",
+        "content_mask : ContentMask < ScaledPixels >",
+        "order : DrawOrder",
+        "thickness : ScaledPixels",
+        "wave_thickness : ScaledPixels",
+        "wavy : PaddedBool32"
       ],
       "923bfc6d08b8cd36aff4d1e1688e5c9a89c4b55e50a5d34773cfdd304cc0d185": [
         "bounds : Bounds < ScaledPixels >",
@@ -11810,6 +11888,23 @@
       "1927bb9be486c6bbdc82ef7451625f0a3c16e1f92ba5d621ee83e1639c390ef2": []
     },
     "struct:WindowParams": {
+      "070ce936c18e5506a92af4a4e644bdd0002a59a2cfeb287430243e7e5cea865e": [
+        "[cfg (target_os = \"macos\")] tabbing_identifier : Option < String >",
+        "[cfg (target_os = \"macos\")] use_display_p3 : bool",
+        "app_id : Option < String >",
+        "app_owns_titlebar_drag : bool",
+        "display_id : Option < DisplayId >",
+        "focus : bool",
+        "icon : Option < Arc < image :: RgbaImage > >",
+        "is_minimizable : bool",
+        "is_movable : bool",
+        "is_resizable : bool",
+        "kind : WindowKind",
+        "show : bool",
+        "titlebar : Option < TitlebarOptions >",
+        "window_bounds : WindowBounds",
+        "window_min_size : Option < Size < Pixels > >"
+      ],
       "246ca8093811ba9941248a2baeedc4e873506c10871c84085ab5fa5a2f18c757": [
         "[cfg (target_os = \"macos\")] tabbing_identifier : Option < String >",
         "app_id : Option < String >",
@@ -14837,16 +14932,19 @@
       "52e4ab7dd6cef8e743b1dfabaf67e9bcf7c9feef399998d9221f1e6297eb95bd": [],
       "6b32ca0e34e5fb3099f4e12dbe397c61e5ad172a5871949ddbf238903f691b04": [],
       "9c143bcbce7e9183a5cacf5310bd066dc14309ba5478003a302fbc899f2656db": [],
-      "c677e737c559f6910a4c2eefc7ec535f86eafb2e32b7cbad4b4b144417ead4bc": []
+      "c677e737c559f6910a4c2eefc7ec535f86eafb2e32b7cbad4b4b144417ead4bc": [],
+      "f555a7bf40ba2b963a4bbbb3f29f47e36af6a9e9f52bf0ba27ddf7c7abb59ee8": []
     },
     "struct:queue::PriorityQueueReceiver": {
       "0cdc736fd912322ab6c4c9222cf40c27eb0127a8bee0eea3fe394518fb6eccf1": [],
+      "2c135977b8e8f3430e9bc576dd132928dfe1340f8e6173a522200ad888e3eac5": [],
       "36fd3b617929836895db3598516b39d2d1b1902ec98ff57a367bb2060e5fb23a": [],
       "6362978b2e4d3082e6d4db6c6635c0aa57086969edfad4336cf48ead3f47af20": [],
       "74c71546a1ffec0ce2a4c3b771d05410630f121091633e14c9bb7c2537d11650": []
     },
     "struct:queue::PriorityQueueSender": {
       "628fc0b29d360da2be503514a0b02548b5546cd07ece04ec88df90fd04840c1b": [],
+      "640e217670e67b3c4abad2a213633632d721ae1724a90ba887ce0c2c76e55736": [],
       "b4982ec8e875ac379e2fac5abb045129101cc2948f459bf0325d2aa208062a26": [],
       "b9b64cf9b95408d1f29d783d3beb3b70c0478ca9c4edda10869991c194a8760d": [],
       "c0031ada5567204097ca2ef6795b48e74f3c164015732ac4df02273147f784c8": []
@@ -14856,6 +14954,9 @@
         "T"
       ],
       "46320acae2df01a5e38a9a76e7f5e9cb6878ca233a39f32b545a78356ddf40b9": [
+        "T"
+      ],
+      "72162265516b1d89363b07b20c8cb2739caefb8017daa666c7452fba40f25622": [
         "T"
       ],
       "b1a78b0398ee36a1a3fbb3961a1e839c3329675756fdefbbe65426137ea03ff9": [
@@ -14868,6 +14969,7 @@
     "struct:queue::TryIter": {
       "3e7d9571baf7296f6b8015f8c6203481df19941c6019d5fd005aa658adb3e251": [],
       "4127f7a6589ea73fdb0daf93c2de37dd6ac8436583c00df5a10c8a1db9deeed0": [],
+      "61d2c1fc1c4b544974fd618a4627dbaa49645cbf4a078a7997a54054add13092": [],
       "923f62406a0f02bea10858506621dedc4933b86e71a18a8842887f32de37b1da": [],
       "929aada5b8dc59c6850d57a09ea0be3e379aede6b81edf4cce01928a9196e8c4": []
     },
@@ -17457,6 +17559,89 @@
         "fn write_credentials(& self, & str, & str, & [u8])-> Task < Result < () > >",
         "fn write_to_clipboard(& self, ClipboardItem)"
       ],
+      "594fefaf1e2aa201f6f9d867c7231751c560525a7e03298db14e9319b1113494": [
+        "[cfg (any (target_os = \"linux\" , target_os = \"freebsd\"))] fn read_from_primary(& self)-> Option < ClipboardItem >",
+        "[cfg (any (target_os = \"linux\" , target_os = \"freebsd\"))] fn write_to_primary(& self, ClipboardItem)",
+        "[cfg (target_os = \"macos\")] fn read_from_find_pasteboard(& self)-> Option < ClipboardItem >",
+        "[cfg (target_os = \"macos\")] fn write_credentials_if_not_exists(& self, & str, & str, & [u8])-> Task < Result < bool > >",
+        "[cfg (target_os = \"macos\")] fn write_to_find_pasteboard(& self, ClipboardItem)",
+        "fn activate(& self, bool)",
+        "fn active_window(& self)-> Option < AnyWindowHandle >",
+        "fn add_recent_document(& self, & Path)",
+        "fn app_path(& self)-> Result < PathBuf >",
+        "fn background_executor(& self)-> BackgroundExecutor",
+        "fn button_layout(& self)-> Option < WindowButtonLayout >",
+        "fn can_select_mixed_files_and_dirs(& self)-> bool",
+        "fn compositor_name(& self)-> & 'static str",
+        "fn debug_state(& self)-> serde_json :: Value",
+        "fn delete_credentials(& self, & str)-> Task < Result < () > >",
+        "fn dismiss_system_notification(& self, & str)-> Task < () >",
+        "fn displays(& self)-> Vec < Rc < dyn PlatformDisplay > >",
+        "fn foreground_executor(& self)-> ForegroundExecutor",
+        "fn gestures(& self)-> Option < Rc < dyn PlatformGestures > >",
+        "fn get_menus(& self)-> Option < Vec < OwnedMenu > >",
+        "fn graphical_environment(& self)-> Option < GraphicalEnvironment >",
+        "fn hide(& self)",
+        "fn hide_cursor_until_mouse_moves(& self)",
+        "fn hide_other_apps(& self)",
+        "fn is_cursor_visible(& self)-> bool",
+        "fn keyboard_layout(& self)-> Box < dyn PlatformKeyboardLayout >",
+        "fn keyboard_mapper(& self)-> Rc < dyn PlatformKeyboardMapper >",
+        "fn on_app_lifecycle(& self, Box < dyn FnMut (AppLifecyclePhase) >)",
+        "fn on_app_menu_action(& self, Box < dyn FnMut (& dyn Action) >)",
+        "fn on_displays_changed(& self, Box < dyn FnMut () >)",
+        "fn on_keyboard_layout_change(& self, Box < dyn FnMut () >)",
+        "fn on_memory_warning(& self, Box < dyn FnMut () >)",
+        "fn on_open_urls(& self, Box < dyn FnMut (Vec < String >) >)",
+        "fn on_power_mode_change(& self, Box < dyn FnMut () >)",
+        "fn on_quit(& self, Box < dyn FnMut () -> bool >)",
+        "fn on_reopen(& self, Box < dyn FnMut () >)",
+        "fn on_system_notification_response(& self, Box < dyn FnMut (SystemNotificationResponse) >)",
+        "fn on_system_sleep(& self, Box < dyn FnMut () >)",
+        "fn on_system_wake(& self, Box < dyn FnMut () >)",
+        "fn on_text_scale_factor_change(& self, Box < dyn FnMut () >)",
+        "fn on_thermal_state_change(& self, Box < dyn FnMut () >)",
+        "fn on_validate_app_menu_command(& self, Box < dyn FnMut (& dyn Action) -> bool >)",
+        "fn on_will_open_app_menu(& self, Box < dyn FnMut () >)",
+        "fn open_url(& self, & str)",
+        "fn open_window(& self, AnyWindowHandle, WindowParams)-> anyhow :: Result < Box < dyn PlatformWindow > >",
+        "fn open_with_system(& self, & Path)",
+        "fn path_for_auxiliary_executable(& self, & str)-> Result < PathBuf >",
+        "fn perform_dock_menu_action(& self, usize)",
+        "fn platform_info(& self)-> PlatformInfo",
+        "fn power_mode(& self)-> PowerMode",
+        "fn prevent_idle_sleep(& self, & str)-> Task < Result < ActivityGuard > >",
+        "fn primary_display(& self)-> Option < Rc < dyn PlatformDisplay > >",
+        "fn prompt_for_new_path(& self, & Path, Option < & str >)-> oneshot :: Receiver < Result < Option < PathBuf > > >",
+        "fn prompt_for_paths(& self, PathPromptOptions)-> oneshot :: Receiver < Result < Option < Vec < PathBuf > > > >",
+        "fn quit(& self)",
+        "fn read_credentials(& self, & str)-> Task < Result < Option < (String , Vec < u8 >) > > >",
+        "fn read_from_clipboard(& self)-> Option < ClipboardItem >",
+        "fn read_from_clipboard_async(& self)-> Task < Result < Option < ClipboardItem > , ClipboardReadError > >",
+        "fn register_url_scheme(& self, & str)-> Task < Result < () > >",
+        "fn request_windowing(& self, WindowingRequest)-> Task < anyhow :: Result < () > >",
+        "fn restart(& self, Option < PathBuf >, Vec < OsString >)",
+        "fn reveal_path(& self, & Path)",
+        "fn run(& self, Box < dyn 'static + FnOnce () >)",
+        "fn set_activation_policy(& self, ActivationPolicy)",
+        "fn set_app_identity(& self, & str, & str)",
+        "fn set_cursor_style(& self, CursorStyle)",
+        "fn set_dock_menu(& self, Vec < MenuItem >, & Keymap)",
+        "fn set_initial_windowing(& self, WindowingRequest)",
+        "fn set_menus(& self, Vec < Menu >, & Keymap)",
+        "fn set_window_appearance(& self, Option < WindowAppearance >)",
+        "fn should_auto_hide_scrollbars(& self)-> bool",
+        "fn show_system_notification(& self, SystemNotification)",
+        "fn text_scale_factor(& self)-> f32",
+        "fn text_system(& self)-> Arc < dyn PlatformTextSystem >",
+        "fn thermal_state(& self)-> ThermalState",
+        "fn unhide_other_apps(& self)",
+        "fn update_jump_list(& self, Vec < MenuItem >, Vec < SmallVec < [PathBuf ; 2] > >)-> Task < Vec < SmallVec < [PathBuf ; 2] > > >",
+        "fn window_appearance(& self)-> WindowAppearance",
+        "fn window_stack(& self)-> Option < Vec < AnyWindowHandle > >",
+        "fn write_credentials(& self, & str, & str, & [u8])-> Task < Result < () > >",
+        "fn write_to_clipboard(& self, ClipboardItem)"
+      ],
       "597aa8b69406bb34fda39345c4085c44bf026ab562ae9fcaccb732ce0de50093": [
         "[cfg (any (target_os = \"linux\" , target_os = \"freebsd\"))] fn read_from_primary(& self)-> Option < ClipboardItem >",
         "[cfg (any (target_os = \"linux\" , target_os = \"freebsd\"))] fn write_to_primary(& self, ClipboardItem)",
@@ -18734,6 +18919,12 @@
         "fn sprite_atlas(& self)-> Arc < dyn PlatformAtlas >"
       ],
       "93845d27a2b1f965fdc264926ebb76cd05df3ccad86491d1a4a13c1cde9d3789": [
+        "[cfg (feature = \"bench-support\")] fn take_gpu_stats(& mut self)-> Result < GpuStats >",
+        "fn render_scene(& mut self, & Scene, Size < DevicePixels >)-> Result < () >",
+        "fn render_scene_to_image(& mut self, & Scene, Size < DevicePixels >)-> Result < RgbaImage >",
+        "fn sprite_atlas(& self)-> Arc < dyn PlatformAtlas >"
+      ],
+      "9f9389f44c57ae2a9378a3763671ec355474164d7d875d9eedbee701dd36c8c5": [
         "[cfg (feature = \"bench-support\")] fn take_gpu_stats(& mut self)-> Result < GpuStats >",
         "fn render_scene(& mut self, & Scene, Size < DevicePixels >)-> Result < () >",
         "fn render_scene_to_image(& mut self, & Scene, Size < DevicePixels >)-> Result < RgbaImage >",
@@ -20698,6 +20889,123 @@
         "fn window_decorations(& self)-> Decorations",
         "fn zoom(& self)"
       ],
+      "8799a890997a4b3b204207fb17d03c12a6497f17f235909978f285f54baec33c": [
+        "[cfg (all (any (target_os = \"linux\" , target_os = \"freebsd\") , feature = \"wayland\"))] fn set_exclusive_edge(& self, layer_shell :: Anchor)",
+        "[cfg (any (test , feature = \"test-support\" , feature = \"bench-support\"))] fn as_test(& mut self)-> Option < & mut TestWindow >",
+        "[cfg (any (test , feature = \"test-support\"))] fn render_to_image(& self, & Scene)-> Result < RgbaImage >",
+        "[cfg (target_os = \"macos\")] fn set_native_titlebar_visibility(& self, bool)",
+        "[cfg (target_os = \"macos\")] fn set_traffic_light_position(& self, Point < Pixels >)",
+        "[cfg (target_os = \"windows\")] fn get_raw_handle(& self)-> windows :: Win32 :: Foundation :: HWND",
+        "fn a11y_init(& self, A11yCallbacks)",
+        "fn a11y_tree_update(& self, accesskit :: TreeUpdate)",
+        "fn a11y_update_window_bounds(& self)",
+        "fn activate(& self)",
+        "fn appearance(& self)-> WindowAppearance",
+        "fn attach_native_view(& self, crate :: NativeViewId, std :: ptr :: NonNull < std :: ffi :: c_void >)-> Option < Box < dyn std :: any :: Any > >",
+        "fn background_appearance(& self)-> WindowBackgroundAppearance",
+        "fn bounds(& self)-> Bounds < Pixels >",
+        "fn can_preview_files(& self)-> bool",
+        "fn can_start_external_drag(& self)-> bool",
+        "fn capslock(& self)-> Capslock",
+        "fn content_size(& self)-> Size < Pixels >",
+        "fn create_native_surface(& self)-> Result < Rc < dyn crate :: fast :: composition :: PlatformSurfaceAttachment > >",
+        "fn debug_state(& self)-> serde_json :: Value",
+        "fn display(& self)-> Option < Rc < dyn PlatformDisplay > >",
+        "fn draw(& self, & Scene)",
+        "fn draw_composed(& self, crate :: fast :: composition :: ComposedScene < '_ >)",
+        "fn enable_window_composition(& self)-> Result < () >",
+        "fn frame_waker(& self)-> Option < Rc < dyn Fn () > >",
+        "fn get_title(& self)-> String",
+        "fn gpu_specs(& self)-> Option < GpuSpecs >",
+        "fn hide_soft_keyboard(& self)",
+        "fn inner_window_bounds(& self)-> WindowBounds",
+        "fn insets(& self)-> WindowInsets",
+        "fn is_active(& self)-> bool",
+        "fn is_fullscreen(& self)-> bool",
+        "fn is_hovered(& self)-> bool",
+        "fn is_maximized(& self)-> bool",
+        "fn is_simple_fullscreen(& self)-> bool",
+        "fn is_subpixel_rendering_supported(& self)-> bool",
+        "fn map_window(& mut self)-> anyhow :: Result < () >",
+        "fn merge_all_windows(& self)",
+        "fn minimize(& self)",
+        "fn modifiers(& self)-> Modifiers",
+        "fn mouse_position(& self)-> Point < Pixels >",
+        "fn move_tab_to_new_window(& self)",
+        "fn native_window_state(& self)-> Option < Vec < u8 > >",
+        "fn on_active_status_change(& self, Box < dyn FnMut (bool) >)",
+        "fn on_appearance_changed(& self, Box < dyn FnMut () >)",
+        "fn on_button_layout_changed(& self, Box < dyn FnMut () >)",
+        "fn on_close(& self, Box < dyn FnOnce () >)",
+        "fn on_display_changed(& self, Box < dyn FnMut () >)",
+        "fn on_hit_test_native_view(& self, Box < dyn FnMut (Point < Pixels >) -> Option < crate :: NativeViewId > >)",
+        "fn on_hit_test_window_control(& self, Box < dyn FnMut () -> Option < WindowControlArea > >)",
+        "fn on_hover_status_change(& self, Box < dyn FnMut (bool) >)",
+        "fn on_input(& self, Box < dyn FnMut (PlatformInput) -> DispatchEventResult >)",
+        "fn on_insets_changed(& self, Box < dyn FnMut (WindowInsets) >)",
+        "fn on_key_down_before_native_view(& self, Box < dyn FnMut (crate :: KeyDownEvent) -> bool >)",
+        "fn on_merge_all_windows(& self, Box < dyn FnMut () >)",
+        "fn on_move_tab_to_new_window(& self, Box < dyn FnMut () >)",
+        "fn on_moved(& self, Box < dyn FnMut () >)",
+        "fn on_native_view_focused(& self, Box < dyn FnMut (crate :: NativeViewId) >)",
+        "fn on_request_frame(& self, Box < dyn FnMut (RequestFrameOptions) >)",
+        "fn on_resize(& self, Box < dyn FnMut (Size < Pixels > , f32) >)",
+        "fn on_select_next_tab(& self, Box < dyn FnMut () >)",
+        "fn on_select_previous_tab(& self, Box < dyn FnMut () >)",
+        "fn on_should_close(& self, Box < dyn FnMut () -> bool >)",
+        "fn on_toggle_tab_bar(& self, Box < dyn FnMut () >)",
+        "fn on_visibility_change(& self, Box < dyn FnMut (WindowVisibility) >)",
+        "fn on_visual_viewport_changed(& self, Box < dyn FnMut () >)",
+        "fn play_system_bell(& self)",
+        "fn popup_host(& self)-> Option < & dyn crate :: fast :: beyond_window :: PlatformPopupHost >",
+        "fn prepare_frame(& self)-> bool",
+        "fn preview_file(& self, & Path, Vec < KeybindingKeystroke >)",
+        "fn prompt(& self, PromptLevel, & str, Option < & str >, & [PromptButton])-> Option < oneshot :: Receiver < usize > >",
+        "fn request_attention(& self)",
+        "fn request_decorations(& self, WindowDecorations)",
+        "fn resize(& mut self, Size < Pixels >)",
+        "fn restore_native_window_state(& self, & [u8])",
+        "fn scale_factor(& self)-> f32",
+        "fn schedule_frame(& self)",
+        "fn set_app_id(& mut self, & str)",
+        "fn set_back_enabled(& self, bool)",
+        "fn set_back_handler(& self, Box < dyn FnMut () >)",
+        "fn set_background_appearance(& self, WindowBackgroundAppearance)",
+        "fn set_client_corner_radii(& self, Corners < Pixels >)",
+        "fn set_client_inset(& self, Pixels)",
+        "fn set_composition_order(& self, & [crate :: fast :: composition :: PlatformCompositionSurface])-> Result < () >",
+        "fn set_document_path(& self, Option < & std :: path :: Path >)",
+        "fn set_edited(& mut self, bool)",
+        "fn set_exclusive_zone(& self, Pixels)",
+        "fn set_focused_native_view(& self, Option < crate :: NativeViewId >)",
+        "fn set_input_handler(& mut self, PlatformInputHandler)",
+        "fn set_input_region(& self, Option < & [Bounds < Pixels >] >)",
+        "fn set_tabbing_identifier(& self, Option < String >)",
+        "fn set_text_input_configuration(& mut self, TextInputConfiguration)",
+        "fn set_title(& mut self, & str)",
+        "fn show_character_palette(& self)",
+        "fn show_soft_keyboard(& self)",
+        "fn show_window_menu(& self, Point < Pixels >)",
+        "fn sprite_atlas(& self)-> Arc < dyn PlatformAtlas >",
+        "fn start_external_drag(& self, & ExternalDragPayload)-> bool",
+        "fn start_window_move(& self)",
+        "fn start_window_resize(& self, ResizeEdge)",
+        "fn tab_bar_visible(& self)-> bool",
+        "fn tabbed_windows(& self)-> Option < Vec < SystemWindowTab > >",
+        "fn take_input_handler(& mut self)-> Option < PlatformInputHandler >",
+        "fn text_input_state_changed(& self, TextInputStateChange)",
+        "fn titlebar_double_click(& self, bool, bool)",
+        "fn toggle_fullscreen(& self)",
+        "fn toggle_simple_fullscreen(& self)",
+        "fn toggle_window_tab_overview(& self)",
+        "fn update_ime_position(& self, Bounds < Pixels >)",
+        "fn visibility(& self)-> WindowVisibility",
+        "fn visual_viewport_bounds(& self)-> Bounds < Pixels >",
+        "fn window_bounds(& self)-> WindowBounds",
+        "fn window_controls(& self)-> WindowControls",
+        "fn window_decorations(& self)-> Decorations",
+        "fn zoom(& self)"
+      ],
       "896dbf4bfbcffb824f0621919a1a80210d6376eac3fc9cc9426250e19d56dd3e": [
         "[cfg (any (test , feature = \"test-support\"))] fn as_test(& mut self)-> Option < & mut TestWindow >",
         "[cfg (any (test , feature = \"test-support\"))] fn render_to_image(& self, & Scene)-> Result < RgbaImage >",
@@ -22052,6 +22360,52 @@
         "fn external_drag_payload<T>(mut self, impl Fn (& T , & mut Window , & mut App) -> Option < ExternalDragPayload > + 'static)-> Selfwhere Self : Sized , T : 'static ,",
         "fn focusable(mut self)-> Self",
         "fn group_active(mut self, impl Into < SharedString >, impl FnOnce (StyleRefinement) -> StyleRefinement)-> Selfwhere Self : Sized ,",
+        "fn hoverable_tooltip(mut self, impl Fn (& mut Window , & mut App) -> AnyView + 'static)-> Selfwhere Self : Sized ,",
+        "fn on_a11y_action(mut self, accesskit :: Action, impl FnMut (Option < & accesskit :: ActionData > , & mut crate :: Window , & mut crate :: App) + 'static)-> Self",
+        "fn on_aux_click(mut self, impl Fn (& ClickEvent , & mut Window , & mut App) + 'static)-> Selfwhere Self : Sized ,",
+        "fn on_click(mut self, impl Fn (& ClickEvent , & mut Window , & mut App) + 'static)-> Selfwhere Self : Sized ,",
+        "fn on_drag<T , W>(mut self, T, impl Fn (& T , Point < Pixels > , & mut Window , & mut App) -> Entity < W > + 'static)-> Selfwhere Self : Sized , T : 'static , W : 'static + Render ,",
+        "fn on_hover(mut self, impl Fn (& bool , & mut Window , & mut App) + 'static)-> Selfwhere Self : Sized ,",
+        "fn overflow_scroll(mut self)-> Self",
+        "fn overflow_x_scroll(mut self)-> Self",
+        "fn overflow_y_scroll(mut self)-> Self",
+        "fn restrict_scroll_to_axis(mut self)-> Self",
+        "fn role(mut self, accesskit :: Role)-> Self",
+        "fn tooltip(mut self, impl Fn (& mut Window , & mut App) -> AnyView + 'static)-> Selfwhere Self : Sized ,",
+        "fn tooltip_show_delay(mut self, Duration)-> Selfwhere Self : Sized ,",
+        "fn track_scroll(mut self, & ScrollHandle)-> Self"
+      ],
+      "5b3704a164badc0f2b39415d395f54aca4e8766c5fd4b45431ae67728c8d688a": [
+        "fn a11y_synthetic_children(mut self, impl FnOnce (& mut crate :: A11ySubtreeBuilder) + 'static)-> Self",
+        "fn accessibility_id(mut self, impl Into < SharedString >)-> Self",
+        "fn active(mut self, impl FnOnce (StyleRefinement) -> StyleRefinement)-> Selfwhere Self : Sized ,",
+        "fn anchor_scroll(mut self, Option < ScrollAnchor >)-> Self",
+        "fn aria_active_descendant(mut self)-> Self",
+        "fn aria_column_count(mut self, usize)-> Self",
+        "fn aria_column_index(mut self, usize)-> Self",
+        "fn aria_description(mut self, impl Into < SharedString >)-> Self",
+        "fn aria_disabled(mut self, bool)-> Self",
+        "fn aria_expanded(mut self, bool)-> Self",
+        "fn aria_keyshortcuts(mut self, impl Into < SharedString >)-> Self",
+        "fn aria_label(mut self, impl Into < SharedString >)-> Self",
+        "fn aria_level(mut self, usize)-> Self",
+        "fn aria_max_numeric_value(mut self, f64)-> Self",
+        "fn aria_min_numeric_value(mut self, f64)-> Self",
+        "fn aria_numeric_value(mut self, f64)-> Self",
+        "fn aria_numeric_value_step(mut self, f64)-> Self",
+        "fn aria_orientation(mut self, accesskit :: Orientation)-> Self",
+        "fn aria_placeholder(mut self, impl Into < SharedString >)-> Self",
+        "fn aria_position_in_set(mut self, usize)-> Self",
+        "fn aria_row_count(mut self, usize)-> Self",
+        "fn aria_row_index(mut self, usize)-> Self",
+        "fn aria_selected(mut self, bool)-> Self",
+        "fn aria_size_of_set(mut self, usize)-> Self",
+        "fn aria_toggled(mut self, accesskit :: Toggled)-> Self",
+        "fn aria_value(mut self, impl Into < SharedString >)-> Self",
+        "fn external_drag_payload<T>(mut self, impl Fn (& T , & mut Window , & mut App) -> Option < ExternalDragPayload > + 'static)-> Selfwhere Self : Sized , T : 'static ,",
+        "fn focusable(mut self)-> Self",
+        "fn group_active(mut self, impl Into < SharedString >, impl FnOnce (StyleRefinement) -> StyleRefinement)-> Selfwhere Self : Sized ,",
+        "fn hover_listener_mode(mut self, HoverListenerMode)-> Selfwhere Self : Sized ,",
         "fn hoverable_tooltip(mut self, impl Fn (& mut Window , & mut App) -> AnyView + 'static)-> Selfwhere Self : Sized ,",
         "fn on_a11y_action(mut self, accesskit :: Action, impl FnMut (Option < & accesskit :: ActionData > , & mut crate :: Window , & mut crate :: App) + 'static)-> Self",
         "fn on_aux_click(mut self, impl Fn (& ClickEvent , & mut Window , & mut App) + 'static)-> Selfwhere Self : Sized ,",
